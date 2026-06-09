@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.exception.UrlNotFoundException;
 import com.example.demo.model.Url;
 import com.example.demo.repository.UrlRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,7 +31,9 @@ public class UrlService {
 
     public String getOriginalUrl(String shortCode) {
         Url url = urlRepository.findByShortCode(shortCode);
-
+        if (url == null) {
+            throw new UrlNotFoundException(shortCode);
+        }
         url.setClickCount(url.getClickCount() + 1);
         urlRepository.save(url);
 
